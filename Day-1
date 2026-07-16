@@ -1,1 +1,129 @@
+create database employee
+use employee;
+create table emp (empID int,emp_name varchar(50),dept varchar(50),salary int,city varchar(50),exp int);
+insert into emp values
+(101, 'Rahul', 'IT', 75000, 'Hyderabad', 5),
+(102, 'Anjali', 'HR', 45000, 'Chennai', 3),
+(103, 'Kiran', 'IT', 82000, 'Bangalore', 6),
+(104, 'Sneha', 'Finance', 67000, 'Hyderabad', 4),
+(105, 'Aman', 'HR', 39000, 'Pune', 2),
+(106, 'Ravi', 'Finance', 91000, 'Mumbai', 8),
+(107, 'Divya', 'IT', 55000, 'Chennai', 3),
+(108, 'Meena', 'Sales', 48000, 'Bangalore', 2),
+(109, 'Arjun', 'Sales', 61000, 'Hyderabad', 5),
+(110, 'Pooja', 'IT', 73000, 'Mumbai', 4),
+(111, 'Vikas', 'HR', 52000, 'Pune', 3),
+(112, 'Nisha', 'Finance', 88000, 'Bangalore', 7),
+(113, 'Tarun', 'Sales', 46000, 'Chennai', 2),
+(114, 'Kavya', 'IT', 97000, 'Hyderabad', 9),
+(115, 'Manoj', 'Finance', 58000, 'Mumbai', 4);
+select * from emp
+select emp_name,salary from emp
+select emp_name,dept from emp
+select * from emp where dept="IT"
+select emp_name,exp from emp
 
+#WHERE
+
+select * from emp where salary>70000
+select * from emp where city="hyderabad"
+select * from emp where exp<4
+select * from emp where dept="finance"
+select * from emp where salary=52000
+
+#GROUPBY
+
+select dept,sum(salary) as total from emp
+group by dept;
+select dept,avg(salary)as avg from emp
+group by dept
+select city,count(empID) as count from emp
+group by city
+select dept,max(salary) as max from emp
+group by dept
+select dept,min(exp) as min from emp
+group by dept
+
+#HAVING
+
+select dept,count(empID) as count from emp
+group by dept
+having count>3;
+select dept,avg(salary) as avg from emp
+group by dept
+having avg>60000
+select city,count(empID)as count from emp
+group by city
+having count>2
+select dept,sum(salary) as total from emp
+group by dept
+having total>200000
+select dept,max(salary) as max from emp
+group by dept
+having max>90000
+
+#top
+
+select *
+from emp
+order by salary desc
+limit 5;
+select * from emp
+order by exp desc
+limit 3;
+select * from emp where dept="Finance"
+order by salary desc
+limit 2
+select * from emp where city ="hyderabad"
+limit 4;
+select * from emp
+order by salary desc
+limit 1;
+
+#distinct
+
+select distinct dept from emp
+select distinct city from emp
+select distinct salary from emp
+select distinct dept,city from emp
+select distinct exp from emp
+
+#comparision operators
+
+select * from emp where salary>=80000
+select * from emp where exp<=3
+select * from emp where salary<>45000
+select* from emp where salary<50000
+select * from emp where exp>5
+
+#logical operators
+
+select * from emp where dept="it" and salary>70000
+select * from emp where city="hyderabad" or city = "bangalore"
+select * from emp where dept="hr" and exp<3
+select * from emp where salary>60000 or exp>6
+select * from emp where not dept="sales"
+
+#in and not in
+
+select * from emp where city in("hyderabad","mumbai")
+select *from emp where dept in("it","finance")
+select * from emp where city not in("chennai","pune")
+select * from emp where salary in(45000,75000,91000)
+select * from emp where dept not in("hr","sales")
+
+#between
+
+select * from emp where salary between 50000 and 80000
+select * from emp where exp between 3 and 6
+select * from emp where empID between 105 and 112
+select * from emp where salary not between 40000 and 60000
+select * from emp where exp between 2 and 4
+
+#like operator
+
+select * from  emp where emp_name like"R%"
+select * from emp where emp_name like'%a'
+select * from emp where emp_name like'%v%'
+select * from emp where city like'b%'
+select * from emp where dept like'%s'
